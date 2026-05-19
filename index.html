@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandstand | Digital Wealth Management</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        /* Design System Colors */
+        :root {
+            --bg-midnight: #0A1128;
+            --surface-stadium: #1C2541;
+            --brand-royal: #007ATT;
+            --accent-teal: #00E5FF;
+            --text-pure: #FFFFFF;
+            --text-muted: #94A3B8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-midnight);
+            color: var(--text-pure);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            background-color: rgba(10, 17, 40, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-pure);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--accent-teal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-pure);
+        }
+
+        .btn-cta {
+            background-color: var(--brand-royal);
+            color: var(--text-pure);
+            padding: 0.6rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-cta:hover {
+            background-color: #0062cc;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 10rem 10% 6rem 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero-title span {
+            color: var(--accent-teal);
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+        }
+
+        /* Interactive Mobile Money Calculator Widget */
+        .calc-widget {
+            flex: 1;
+            background-color: var(--surface-stadium);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            max-width: 480px;
+        }
+
+        .widget-title {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(10, 17, 40, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 8px;
+            color: var(--text-pure);
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-teal);
+        }
+
+        .momo-networks {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .network-badge {
+            flex: 1;
+            text-align: center;
+            padding: 0.4rem;
+            background: rgba(10, 17, 40, 0.5);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+        }
+
+        .network-badge.active {
+            border-color: var(--accent-teal);
+            color: var(--text-pure);
+            background: rgba(0, 229, 255, 0.1);
+        }
+
+        /* Fund Offerings Section */
+        .funds-section {
+            padding: 6rem 10%;
+            background-color: rgba(28, 37, 65, 0.3);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .funds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .fund-card {
+            background-color: var(--surface-stadium);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.02);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .fund-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 229, 255, 0.2);
+        }
+
+        .fund-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-low { background-color: rgba(16, 185, 129, 0.1); color: #10b981; }
+        .badge-med { background-color: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+        .badge-high { background-color: rgba(239, 68, 68, 0.1); color: #ef4444; }
+
+        .fund-name {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .fund-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            min-height: 70px;
+        }
+
+        .fund-metrics {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        .metric-val {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-teal);
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 10%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+        }
+
+        @media (max-width: 968px) {
+            .hero {
+                flex-direction: column;
+                padding-top: 8rem;
+                text-align: center;
+            }
+            .hero-subtitle {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .calc-widget {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-chart-line"></i> GRANDSTAND<span>.</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#funds">Mutual Funds</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#institutional">Institutional</a></li>
+        </ul>
+        <a href="#invest" class="btn-cta">Access Portal</a>
+    </nav>
+
+    <!-- Hero Framework -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Take the Best Seat in <span>Wealth Creation</span></h1>
+            <p class="hero-subtitle">Digitizing elite asset strategies. Manage portfolios, track daily NAV metrics, and compound your capital through automated Mobile Money distribution assets.</p>
+        </div>
+
+        <!-- Interactive Prototype Purchase Calculator -->
+        <div class="calc-widget" id="invest">
+            <div class="widget-title">
+                <i class="fa-solid fa-wallet" style="color: var(--accent-teal);"></i> Instant Fund Distributor
+            </div>
+            <div class="input-group">
+                <label>Select Preferred Asset Class</label>
+                <select id="fundSelect">
+                    <option value="0.145">Grandstand Liquidity Fund (Yield: ~14.5%)</option>
+                    <option value="2.45">Grandstand Balanced Strategy (NAV: ₵2.45)</option>
+                    <option value="1.80">Grandstand Growth Fund (NAV: ₵1.80)</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>Investment Capital (GHS)</label>
+                <input type="number" id="investmentAmount" value="500" min="10">
+            </div>
+            <div class="input-group">
+                <label>Target Payment Engine</label>
+                <div class="momo-networks">
+                    <div class="network-badge active"><i class="fa-solid fa-circle-check"></i> MTN MoMo</div>
+                    <div class="network-badge">Telecel Cash</div>
+                    <div class="network-badge">AT Money</div>
+                </div>
+            </div>
+            <button class="btn-cta" style="width:100%; text-align:center; border:none; padding:0.9rem; margin-top:0.5rem; cursor:pointer;" onclick="simulateInvestment()">
+                Initialize STK Push Order
+            </button>
+        </div>
+    </section>
+
+    <!-- Fund Marketplace Blueprint -->
+    <section class="funds-section" id="funds">
+        <div class="section-header">
+            <h2>Authorized Fund Offerings</h2>
+            <p>Institutional portfolios engineered for sustainable yield, safety, and performance tracking.</p>
+        </div>
+        <div class="funds-grid">
+            <!-- Fund 1 -->
+            <div class="fund-card">
+                <div class="fund-badge badge-low">Low Risk</div>
+                <div class="fund-name">Grandstand Liquidity Fund</div>
+                <div class="fund-desc">Optimized for capital preservation and high liquidity. Perfect for corporate emergency funds and short-term holdings.</div>
+                <div class="fund-metrics">
+                    <div>
+                        <div class="metric-val">14.50%</div>
+                        <div class="metric-label">Current Annual Yield</div>
+                    </div>
+                    <div>
+                        <div class="metric-val">T+0</div>
+                        <div class="metric-label">Redemption Class</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Fund 2 -->
+            <div class="fund-card">
+                <div class="fund-badge badge-med">Medium Risk</div>
+                <div class="fund-name">Grandstand Balanced Strategy</div>
+                <div class="fund-desc">A blended exposure portfolio investing across fixed-income instruments and blue-chip equities for balanced long-term wealth growth.</div>
+                <div class="fund-metrics">
+                    <div>
+                        <div class="metric-val">₵2.4502</div>
+                        <div class="metric-label">Daily Closing NAV</div>
+                    </div>
+                    <div>
+                        <div class="metric-val">T+2</div>
+                        <div class="metric-label">Redemption Class</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Fund 3 -->
+            <div class="fund-card">
+                <div class="fund-badge badge-high">High Risk</div>
+                <div class="fund-name">Grandstand Growth Fund</div>
+                <div class="fund-desc">Aggressive equity distribution mapping directly into fast-growing infrastructure assets and market leaders.</div>
+                <div class="fund-metrics">
+                    <div>
+                        <div class="metric-val">₵1.8015</div>
+                        <div class="metric-label">Daily Closing NAV</div>
+                    </div>
+                    <div>
+                        <div class="metric-val">T+3</div>
+                        <div class="metric-label">Redemption Class</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Security Notice -->
+    <footer>
+        <p>&copy; 2026 Grandstand. All rights reserved. Powered by [Investment Firm Name] Ledger Systems.</p>
+        <p style="font-size:0.75rem; margin-top:0.5rem; color: rgba(148,163,184,0.4);">Grandstand is a proprietary licensed software extension distributed through verified corporate asset custodians regulated under local Securities and Exchange Commission mandates.</p>
+    </footer>
+
+    <script>
+        function simulateInvestment() {
+            const amount = document.getElementById('investmentAmount').value;
+            if(amount <= 0 || !amount) {
+                alert("Please enter a valid investment amount.");
+                return;
+            }
+            alert(`[PROTOTYPE EXECUTION]\n\nTriggering secure STK Push request for ₵${amount}.\nAn automated network authorization prompt has been pushed to your linked Mobile Money wallet.`);
+        }
+    </script>
+</body>
+</html>
